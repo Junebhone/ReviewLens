@@ -316,7 +316,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
     <div class="card hot"><small>114 min on one A100 GPU</small><h3>Training</h3><p>Learning rate 2e-4, batch size 16; same label-extraction rule as prompting</p></div>
   </div>
   <p class="source">Evaluated on the shared 5,000-review balanced test set · main metric: macro-F1</p></div>
-  <aside class="notes">SPEAKER: JN. ~60 s.<br>Same Llama 3.1 8B and exactly the same zero-shot prompt as Dinh's baseline, so the only difference is the fine-tuning. The base model is loaded in 4-bit and frozen; small low-rank adapter matrices are added to the attention and MLP projections and only those are trained: 42 million of 8 billion weights. The target is just the label, so the loss is computed on the label only. One epoch over the 40,000 training reviews took 114 minutes on one A100.</aside>
+  <aside class="notes">SPEAKER: JN. ~40 s.<br>Same Llama 3.1 8B and exactly the same zero-shot prompt as Dinh's baseline, so the only difference is the fine-tuning. The base model is loaded in 4-bit and frozen. Small adapter matrices are added and only those are trained: 42 million of 8 billion weights, about half a percent. The model is trained to output just the label.</aside>
 </section>
 
 <section class="slide ">
@@ -331,7 +331,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
     </div>
   </div>
   <p class="source">Loss on the label, by training step</p></div>
-  <aside class="notes">SPEAKER: JN. ~45 s.<br>I trained on Google Colab Pro with one NVIDIA A100 GPU with 80 GB of memory. One epoch over the 40,000 training reviews is 2,500 steps and took 114 minutes in a single uninterrupted run. Inference then takes 0.056 seconds per review on the same GPU. Training loss and validation loss fall together and the validation loss is still going down at the end (0.241 at step 500, 0.194 at step 2,500), so there is no sign of overfitting. Before touching the test set I checked the model on the same 600 validation reviews Dinh used to choose his prompt: macro-F1 0.839. The settings were fixed in advance; nothing was tuned on the test set.</aside>
+  <aside class="notes">SPEAKER: JN. ~35 s.<br>I trained on Google Colab Pro with one NVIDIA A100 GPU. One epoch over the 40,000 training reviews took 114 minutes. Training and validation loss fall together, so there is no sign of overfitting. On the 600 validation reviews the macro-F1 is 0.839. All settings were fixed before I touched the test set.</aside>
 </section>
 
 <section class="slide ">
@@ -358,7 +358,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
       </div></div><div class="legend"><span><i class="ink"></i>Best prompt (k=5 + definitions)</span><span><i class="red"></i>QLoRA</span></div></div>
     <div><div class="matrix reveal"><h3>QLoRA, % of each true class</h3><table><tr><th></th><th>Neg.</th><th>Neu.</th><th>Pos.</th></tr><tr><th>Negative</th><td class="" style="background:rgba(17,17,17,0.73);color:#fff">81%</td><td class="" style="background:rgba(17,17,17,0.16);color:#111">18%</td><td class="" style="background:rgba(17,17,17,0.00);color:#111">0%</td></tr><tr><th>Neutral</th><td class="hit" style="background:rgba(17,17,17,0.14);color:#111">15%</td><td class="" style="background:rgba(17,17,17,0.72);color:#fff">80%</td><td class="" style="background:rgba(17,17,17,0.05);color:#111">5%</td></tr><tr><th>Positive</th><td class="" style="background:rgba(17,17,17,0.01);color:#111">1%</td><td class="" style="background:rgba(17,17,17,0.09);color:#111">10%</td><td class="" style="background:rgba(17,17,17,0.81);color:#fff">90%</td></tr></table></div><p class="callout reveal">Neutral reviews → Negative<b>29% → 15%</b></p><p class="aside reveal">Neutral recall 66% → 80%, F1 0.68 → 0.77; all 5,000 outputs are a bare label.</p></div>
   </div><p class="source">F1 per class on the test set (n = 5,000)</p></div>
-  <aside class="notes">SPEAKER: JN. ~60 s.<br>Against the best prompt, QLoRA is better on every class. The largest gain is Neutral, F1 0.68 to 0.77: Neutral recall rises from 66% to 80%. Negative recall drops a little, 85% to 81%, but Negative precision rises from 0.74 to 0.84: the model stops calling Neutral reviews Negative. In the confusion matrix, each row is a true class and sums to 100%: Neutral reviews predicted Negative fall from 29% to 15%. On macro-F1 the gain over the best prompt is 0.055 (95% bootstrap interval 0.045 to 0.065). Because QLoRA uses the zero-shot prompt, the direct effect of fine-tuning is zero-shot 0.68 to QLoRA 0.84. Every one of the 5,000 outputs was a bare label.</aside>
+  <aside class="notes">SPEAKER: JN. ~50 s.<br>Against the best prompt, QLoRA is better on every class. The largest gain is Neutral: F1 goes from 0.68 to 0.77. The confusion matrix shows why. Each row is a true class and sums to 100%. Neutral reviews predicted as Negative fall from 29% to 15%. On macro-F1 the gain over the best prompt is 0.055, and the 95% interval, 0.045 to 0.065, does not include zero. Compared with the same prompt without training, fine-tuning lifts macro-F1 from 0.68 to 0.84.</aside>
 </section>
 
 <section class="slide ">
@@ -372,7 +372,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
   </div>
   <p class="banner light reveal"><b>QLoRA agrees equally with both label sets.</b> Against Claude's labels its Negative precision is 0.95 but recall only 0.79: 3-star reviews that Claude reads as Negative, it calls Neutral, as the stars do.</p>
   <p class="source">Macro-F1 on the 600 reviews labelled by Claude Haiku from the text only (stars hidden)</p></div>
-  <aside class="notes">SPEAKER: JN. ~45 s.<br>I also ran the fine-tuned model on the 600 reviews that Claude labelled from the text alone. Against Claude's labels QLoRA scores 0.838 macro-F1; against the star labels of the same reviews, 0.842. So unlike the prompted model, it agrees about equally with both. Against Claude's labels its Negative precision is 0.95 but its Negative recall only 0.79: reviews that Claude reads as Negative but that carry three stars, QLoRA calls Neutral, which is the star convention it was trained on.</aside>
+  <aside class="notes">SPEAKER: JN. ~20 s.<br>I also ran the model on the 600 reviews that Claude labelled. It scores 0.838 against Claude's labels and 0.842 against the star labels, so it agrees about equally with both. I come back to this when we compare the three methods.</aside>
 </section>
 
 <section class="slide ">
@@ -388,7 +388,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
   </table>
   <p class="banner light reveal"><b>QLoRA is best; BERT and the best prompt tie.</b> QLoRA leads both by 0.055 macro-F1.</p>
   <p class="source">95% CI of the lead: 0.045 to 0.065. QLoRA was timed on a different GPU, so its speed is not directly comparable.</p></div>
-  <aside class="notes">SPEAKER: JN. ~60 s.<br>Highlighted cells are the ones to talk about. QLoRA has the best macro-F1 and the best Neutral F1. BERT and the best prompt reach the same macro-F1: a paired comparison on the 5,000 test reviews finds no difference (95% interval −0.011 to +0.012). They differ in cost: BERT trains in 17 minutes and is about 380 times faster per review than the long few-shot prompt, both on an L4. QLoRA costs 114 minutes of training once. QLoRA was timed on an A100, so compare its speed only roughly.</aside>
+  <aside class="notes">SPEAKER: JN. ~45 s.<br>Here are the three methods on the same 5,000 test reviews. QLoRA has the best macro-F1 and the best Neutral F1. BERT and the best prompt reach the same macro-F1; a paired comparison finds no difference. They differ in cost: BERT trains in 17 minutes and is about 380 times faster per review than the long few-shot prompt. QLoRA needs 114 minutes of training once. It was timed on a different GPU, so compare its speed only roughly.</aside>
 </section>
 
 <section class="slide ">
@@ -411,7 +411,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
     </div>
   </div>
   <p class="source">Macro-F1 on the 600 Experiment 2 reviews</p></div>
-  <aside class="notes">SPEAKER: JN. ~60 s.<br>Same 600 reviews scored two ways. Against Claude's labels the prompted model scores 0.88, QLoRA 0.84 and BERT 0.80. Against the star labels of the same reviews, QLoRA scores 0.84 and the other two 0.79. The fine-tuned models were trained on star labels, so they learned the star convention; the prompted model judges the text much as Claude does. Claude itself agrees with the stars at only 0.75 macro-F1, mostly because 3-star reviews often read as negative. So part of the error against star labels is label noise, and the 0.88 is agreement between two language models, not a score against ground truth.</aside>
+  <aside class="notes">SPEAKER: JN. ~45 s.<br>The same 600 reviews scored two ways. Against Claude's labels the prompted model is best: 0.88, then QLoRA 0.84 and BERT 0.80. Against the star labels QLoRA is best at 0.84 and the other two score 0.79. The fine-tuned models learned the star convention; the prompted model reads the text much as Claude does. Claude itself agrees with the stars at only 0.75, mostly because 3-star reviews often read as negative. So part of the error against star labels is label noise.</aside>
 </section>
 
 <section class="slide ">
@@ -425,7 +425,7 @@ body.editing [contenteditable]:hover { outline: 3px dashed var(--red); outline-o
   </div>
   <p class="banner light reveal"><b>Neutral is the hardest class for every method</b> (F1 0.68 to 0.77), mostly confused with Negative. Part of that is label noise: Claude agrees with the star labels at only 0.75 macro-F1.</p>
   <p class="source">Test macro-F1</p></div>
-  <aside class="notes">SPEAKER: JN. ~45 s, then leave this slide up for Q&A.<br>Three takeaways. One: fine-tuning half a percent of Llama's weights gives the best result, 0.84 macro-F1, against 0.78 for both fine-tuned BERT and the best prompt. Two: Neutral is the hardest class for every method, and it is mostly confused with Negative. Three: the label source matters; star labels are noisy for 3-star reviews, and each model agrees most with the labels it resembles. For a seller, BERT is the cheap option: the same macro-F1 as the best prompt at a fraction of the cost per review.</aside>
+  <aside class="notes">SPEAKER: JN. ~40 s, then leave this slide up for Q&A.<br>Three takeaways. One: fine-tuning half a percent of Llama's weights gives the best result, 0.84 macro-F1, against 0.78 for both BERT and the best prompt. Two: Neutral is the hardest class for every method, and it is mostly confused with Negative. Three: the label source matters, because star labels are noisy for 3-star reviews. For a seller, BERT is the cheap option: the same macro-F1 as the best prompt at a fraction of the cost. Thank you, we are happy to take questions.</aside>
 </section>
 
 <section class="slide ">
