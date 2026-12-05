@@ -158,7 +158,7 @@ pres.addSection({ title: "Introduction" });
   T(s, "Source: Amazon Reviews 2023, McAuley Lab (UCSD) · split seed 42",
     { x: 0.5, y: 4.8, w: 9, h: 0.28, fontSize: 10, italic: true, color: C.text2 });
 
-  s.addNotes("[~60 s · 0:50–1:50]\nNow, the data. All three of us use the same data, so if our results are different, it is because of the method. We start from about 20 million Amazon reviews for cell phones. Then we keep the reviews that are long enough to show an opinion, and we clean up the text.\nFor the labels, we use the star rating. But Neutral reviews are much less common than the others, so a model could almost skip Neutral and still get a good score. That's why we take a balanced sample of 50,000 reviews, and everyone uses the same train, validation and test split.\nBut I also had a question: is the star rating always correct? So I ran Experiment 2. I asked Claude to label new reviews by reading only the text, without the stars. Then we test every method on both kinds of labels, so we can see if a mistake comes from the model or from the label.");
+  s.addNotes("[~50 s · 0:50–1:40]\nNow, the data. All three of us use the same data, so if our results are different, it is because of the method. We start from about 20 million Amazon reviews for cell phones. Then we keep the reviews that are long enough to show an opinion, and we clean up the text.\nFor the labels, we use the star rating. Neutral is the rarest class, so we take a balanced sample of 50,000 reviews, and everyone uses the same train, validation and test split.\nBut I also had a question: is the star rating always correct? So I ran Experiment 2. I asked Claude to label new reviews by reading only the text, without the stars. Then we test every method on both kinds of labels, so we can see if a mistake comes from the model or from the label.");
 }
 
 // ---------- Slide 1: Method ----------
@@ -202,7 +202,7 @@ pres.addSection({ title: "Prompted Llama" });
   T(s, "Evaluated on the shared 5,000-review balanced test set · main metric: macro-F1",
     { x: 0.5, y: 4.6, w: 9, h: 0.3, fontSize: 12, italic: true, color: C.text2 });
 
-  s.addNotes("[~40 s · 1:50–2:30]\nNext is my method, and the idea is simple: no training. I give Llama one prompt with the instructions, a short meaning of each label, a few example reviews, and then the new review. The model answers, and I take the label from its answer. I also use greedy decoding, so I get the same result every time.\nSo the main work is finding a good prompt. I tried eight prompts on the validation set, and I kept the test set for the very end. But one thing to note: the best prompt is about ten times longer, so each prediction is slower and costs more.");
+  s.addNotes("[~40 s · 1:40–2:20]\nNext is my method, and the idea is simple: no training. I give Llama one prompt with the instructions, a short meaning of each label, a few example reviews, and then the new review. The model answers, and I take the label from its answer. I also use greedy decoding, so I get the same result every time.\nSo the main work is finding a good prompt. I tried eight prompts on the validation set, and I kept the test set for the very end. But one thing to note: the best prompt is about ten times longer, so each prediction is slower and costs more.");
 }
 
 // ---------- Slide 2: Test results ----------
@@ -245,7 +245,7 @@ pres.addSection({ title: "Prompted Llama" });
     { text: "Still the main error (62% zero-shot). The prompt helps most on Neutral: recall 32% → 66%, F1 0.43 → 0.68.", options: { color: HEX.ink } },
   ], { x: 5.9, y: 3.75, w: 3.4, h: 0.95, fontSize: 12, valign: "top" });
 
-  s.addNotes("[~50 s · 2:30–3:20]\nAnd here is the result. With a better prompt, macro-F1 goes from 0.68 to 0.78, without any training. But the interesting part is where the gain comes from. Negative and Positive were already easy, so almost all of the gain is in Neutral. I think the examples show the model what a \"middle\" review looks like.\nHowever, Neutral is still the hardest class. In the confusion matrix, almost 30% of Neutral reviews are still predicted as Negative, but very few as Positive. And when I read these reviews myself, many of them really are complaints, even with three stars. So the question is: is the model wrong, or is the label wrong?");
+  s.addNotes("[~50 s · 2:20–3:10]\nAnd here is the result. With a better prompt, macro-F1 goes from 0.68 to 0.78, without any training. But the interesting part is where the gain comes from. Negative and Positive were already easy, so almost all of the gain is in Neutral. I think the examples show the model what a \"middle\" review looks like.\nHowever, Neutral is still the hardest class. In the confusion matrix, almost 30% of Neutral reviews are still predicted as Negative, but very few as Positive. And when I read these reviews myself, many of them really are complaints, even with three stars. So the question is: is the model wrong, or is the label wrong?");
 }
 
 // ---------- Prompt design selection on validation (§9) ----------
@@ -288,7 +288,7 @@ pres.addSection({ title: "Prompted Llama" });
     { text: "Validation 0.800 → test 0.783: picking among 8 designs barely overfit.", options: { color: HEX.ink } },
   ], { x: 0.7, y: 4.55, w: 8.6, h: 0.5, fontSize: 12, valign: "middle" });
 
-  s.addNotes("[~35 s · 3:20–3:55]\nBefore I answer that, here is how I picked the prompt. I learned two things. First, examples help more than definitions. Second, more examples are not always better. With more than five examples per class, the score went down. And using different examples can also change the score, so prompting is quite sensitive.\nAlso, the test score is close to the validation score, so I don't think we overfit when we picked the prompt.");
+  s.addNotes("[~30 s · 3:10–3:40]\nBefore I answer that, here is how I picked the prompt. I learned two things. First, examples help more than definitions. Second, more examples are not always better. With more than five examples per class, the score went down. And using different examples can also change the score, so prompting is quite sensitive.");
 }
 
 // ---------- Slide 3: Experiment 2 ----------
@@ -318,7 +318,7 @@ pres.addSection({ title: "Prompted Llama" });
     { text: "Both models read many 3-star reviews as Negative, so part of the test \"error\" is label noise. 0.879 is agreement between two LLMs, not a ground-truth score.", options: { color: HEX.ink } },
   ], { x: 0.75, y: 4.1, w: 8.5, h: 0.75, fontSize: 13, valign: "middle" });
 
-  s.addNotes("[~50 s · 3:55–4:45]\nSo, back to my question. In Experiment 2, my model gets 0.88 against Claude's labels, but only 0.79 against the stars, on the same reviews. And Claude also disagrees with the stars in the same way. So two different models, reading only the text, say the same thing: many three-star reviews are actually negative.\nThis means the star rating is not a perfect label. So some of the \"mistakes\" are really label problems, not model problems. But to be fair, two AI models agreeing doesn't prove they are right. Still, the real performance may be a bit better than our test score shows.\nThat's the end of my part. Next, my teammates will show how much training can help. Thank you.");
+  s.addNotes("[~45 s · 3:40–4:25]\nSo, back to my question. In Experiment 2, my model gets 0.88 against Claude's labels, but only 0.79 against the stars, on the same reviews. And Claude also disagrees with the stars in the same way. So two different models, reading only the text, say the same thing: many three-star reviews are actually negative.\nThis means the star rating is not a perfect label. So some of the \"mistakes\" are really label problems, not model problems. Still, the real performance may be a bit better than our test score shows.\nThat's the end of my part. Next, my teammates will show how much training can help. Thank you.");
 }
 
 (async () => {
