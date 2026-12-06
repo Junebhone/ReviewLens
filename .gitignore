@@ -6,3 +6,5 @@ checkpoints/
 __pycache__/
 node_modules/
 ~$*
+report/final_report.html
+submission/

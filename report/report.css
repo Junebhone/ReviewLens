@@ -1,0 +1,21 @@
+/* Journal-style layout: letter paper, 1 in margins, single column, 11 pt body, single spacing */
+@page { size: letter; margin: 1in; }
+html { font-size: 11pt; }
+body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.15; color: #000; margin: 0; max-width: none; padding: 0; text-align: justify; hyphens: auto; }
+header#title-block-header { text-align: center; margin-bottom: 10pt; }
+h1.title { font-size: 16pt; margin: 0 0 6pt; line-height: 1.2; }
+p.author { font-size: 11pt; margin: 0; }
+p.date { font-size: 10pt; margin: 2pt 0 0; font-style: italic; }
+h1 { font-size: 12.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+h2 { font-size: 11pt; font-style: italic; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 5.5pt; orphans: 2; widows: 2; }
+code { font-family: Menlo, Consolas, monospace; font-size: 9pt; }
+table { border-collapse: collapse; margin: 6pt auto 2pt; font-size: 9.5pt; text-align: left; break-inside: avoid; border-top: 1pt solid #000; border-bottom: 1pt solid #000; }
+th { border-bottom: 0.6pt solid #000; font-weight: bold; }
+th, td { padding: 1.6pt 6pt; vertical-align: top; }
+caption { caption-side: top; font-size: 9.5pt; text-align: left; padding-bottom: 3pt; }
+figure { margin: 8pt 0; text-align: center; }
+figcaption { break-before: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9.5pt; margin-top: 2pt; }
+a { color: #000; text-decoration: none; word-break: break-all; }
