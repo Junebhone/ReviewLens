@@ -90,7 +90,7 @@ The third method fine-tunes the same Llama model with QLoRA [8] using the Huggin
 
 ## 3.4 Evaluation
 
-For every model we report per-class precision, recall and F1, and macro- and micro-averaged scores. **Macro-F1 is the main metric** because it gives the three classes equal weight and keeps the difficult Neutral class visible. Because every review receives exactly one label, micro-averaged precision, recall and F1 are the same number, so only micro-F1 is shown. Confusion matrices are given as percentages of each true class and are used to analyze errors, not as a performance metric. Our proposal also listed overall accuracy; following the instructor's feedback we do not report it.
+For every model we report per-class precision, recall and F1, and macro- and micro-averaged scores. **Macro-F1 is the main metric** because it gives the three classes equal weight and keeps the difficult Neutral class visible. Because every review receives exactly one label, micro-averaged precision, recall and F1 are the same number, so only micro-F1 is shown. Confusion matrices are given as percentages of each true class and are used to analyze errors, not as a performance metric.
 
 *Experiment 1* is the held-out test set of 5,000 reviews with star labels. *Experiment 2* runs each final model on the 600 AI-labeled reviews and scores the same predictions twice: against the AI labels and against the star labels of the same reviews.
 
@@ -110,15 +110,15 @@ To compare two models on the same test reviews we use the paired tests of Sectio
 
 : Table 3. BERT checkpoint selection on the 5,000 validation reviews.
 
-**Prompt designs.** Table 4 shows the eight designs. The final design is few-shot with k = 5 examples per class plus definitions (15 examples). It is significantly better than both zero-shot designs and than k = 1, 2 and 7 (for example +0.053 over zero-shot + definitions, 95% CI +0.028 to +0.079, McNemar p < 0.001). Against k = 3 the difference is borderline (+0.023, CI +0.003 to +0.046, p = 0.12). Against plain k = 5 there is no difference (+0.003, CI −0.007 to +0.013, p = 1.0), so adding the definitions to the few-shot prompt was only a tie-break.
+**Prompt designs.** Table 4 shows the eight designs. The final design is few-shot with k = 5 examples per class plus definitions (15 examples). It is significantly better than both zero-shot designs and than k = 1, 2 and 7 (for example +0.053 over zero-shot + definitions, 95% CI +0.028 to +0.079, McNemar p < 0.001). Against k = 3 the difference is borderline (+0.025, CI +0.005 to +0.048, p = 0.09). Against plain k = 5 there is no difference (+0.003, CI −0.007 to +0.013, p = 1.0), so adding the definitions to the few-shot prompt was only a tie-break.
 
 | Prompt design | Macro-F1 | Neutral F1 |
 |---|---:|---:|
-| Zero-shot | 0.680 | 0.444 |
+| Zero-shot | 0.679 | 0.442 |
 | Zero-shot + definitions | 0.747 | 0.615 |
-| Few-shot, k = 1 | 0.761 | 0.621 |
+| Few-shot, k = 1 | 0.762 | 0.623 |
 | Few-shot, k = 2 | 0.755 | 0.584 |
-| Few-shot, k = 3 | 0.777 | 0.640 |
+| Few-shot, k = 3 | 0.775 | 0.637 |
 | Few-shot, k = 5 | 0.797 | 0.689 |
 | Few-shot, k = 7 | 0.760 | 0.592 |
 | **Few-shot, k = 5 + definitions (final)** | **0.800** | **0.699** |
@@ -136,7 +136,7 @@ Tables 5 and 6 and Figure 3 give the test results. For all three methods the val
 | Method | Macro-P | Macro-R | Macro-F1 | Micro-F1 |
 |---|---:|---:|---:|---:|
 | BERT, fine-tuned | 0.785 | 0.781 | 0.783 | 0.781 |
-| Llama, zero-shot | 0.721 | 0.699 | 0.677 | 0.699 |
+| Llama, zero-shot | 0.720 | 0.698 | 0.676 | 0.698 |
 | Llama, zero-shot + definitions | 0.767 | 0.756 | 0.756 | 0.756 |
 | Llama, few-shot k = 5 + definitions | 0.789 | 0.782 | 0.783 | 0.782 |
 | **Llama + QLoRA** | **0.841** | **0.837** | **0.838** | **0.837** |
@@ -146,7 +146,7 @@ Tables 5 and 6 and Figure 3 give the test results. For all three methods the val
 | Method | Negative P / R / F1 | Neutral P / R / F1 | Positive P / R / F1 |
 |------------------------------|--------------------|--------------------|--------------------|
 | BERT, fine-tuned | 0.781 / 0.773 / 0.777 | 0.674 / 0.711 / 0.692 | 0.901 / 0.860 / 0.880 |
-| Llama, zero-shot | 0.592 / 0.959 / 0.732 | 0.641 / 0.324 / 0.430 | 0.931 / 0.813 / 0.868 |
+| Llama, zero-shot | 0.592 / 0.959 / 0.732 | 0.641 / 0.322 / 0.429 | 0.928 / 0.813 / 0.867 |
 | Llama, zero-shot + definitions | 0.707 / 0.880 / 0.784 | 0.657 / 0.605 / 0.630 | 0.939 / 0.782 / 0.853 |
 | Llama, few-shot k = 5 + definitions | 0.737 / 0.846 / 0.788 | 0.688 / 0.663 / 0.675 | 0.943 / 0.836 / 0.886 |
 | **Llama + QLoRA** | 0.838 / 0.814 / **0.826** | 0.739 / 0.800 / **0.768** | 0.946 / 0.896 / **0.920** |
@@ -157,15 +157,15 @@ Tables 5 and 6 and Figure 3 give the test results. For all three methods the val
 
 | True class | BERT: Neg / Neu / Pos | Zero-shot: Neg / Neu / Pos | Final prompt: Neg / Neu / Pos | QLoRA: Neg / Neu / Pos |
 |---------|-----------------|-----------------|-----------------|-----------------|
-| Negative | 77.3 / 21.4 / 1.3 | 95.9 / 3.5 / 0.5 | 84.6 / 14.6 / 0.7 | 81.4 / 18.4 / 0.2 |
-| Neutral | **20.7** / 71.1 / 8.2 | **62.1** / 32.4 / 5.5 | **29.3** / 66.3 / 4.3 | **15.2** / 80.0 / 4.9 |
+| Negative | 77.3 / 21.4 / 1.3 | 95.9 / 3.5 / 0.6 | 84.6 / 14.6 / 0.7 | 81.4 / 18.4 / 0.2 |
+| Neutral | **20.7** / 71.1 / 8.2 | **62.1** / 32.2 / 5.7 | **29.3** / 66.3 / 4.3 | **15.2** / 80.0 / 4.9 |
 | Positive | 1.0 / 13.0 / 86.0 | 4.1 / 14.6 / 81.3 | 0.9 / 15.5 / 83.6 | 0.5 / 9.8 / 89.6 |
 
 : Table 7. Test confusion matrices as percentages of each true (star) class. Bold: Neutral reviews predicted Negative.
 
-**Paired comparisons.** QLoRA is better than the final prompt by 0.055 macro-F1 (95% CI +0.045 to +0.064; McNemar p < 0.001) and better than BERT by 0.055 (CI +0.046 to +0.065; p < 0.001). Against zero-shot Llama, which uses the identical prompt, the gain from fine-tuning is 0.162 (CI +0.148 to +0.174). BERT and the final prompt cannot be separated: the difference is +0.0002 (CI −0.011 to +0.012), and each model labels about 460 reviews correctly that the other gets wrong (McNemar p = 0.95).
+**Paired comparisons.** QLoRA is better than the final prompt by 0.055 macro-F1 (95% CI +0.045 to +0.064; McNemar p < 0.001) and better than BERT by 0.055 (CI +0.046 to +0.065; p < 0.001). Against zero-shot Llama, which uses the identical prompt, the gain from fine-tuning is 0.163. BERT and the final prompt cannot be separated: the difference is +0.0002 (CI −0.011 to +0.012), and each model labels about 460 reviews correctly that the other gets wrong (McNemar p = 0.95).
 
-**Output format.** The label-extraction fallback was needed for 518 of the 5,000 zero-shot outputs and for 4,556 of the zero-shot + definitions outputs, because with definitions and no examples the model almost always adds an explanation after the label. The final few-shot design needed the fallback only 4 times, and one output in total was Invalid. Every output of the QLoRA model on validation, test and Experiment 2 (6,200 in total) was a bare label.
+**Output format.** The label-extraction fallback was needed for 542 of the 5,000 zero-shot outputs and for 4,556 of the zero-shot + definitions outputs, because with definitions and no examples the model almost always adds an explanation after the label. The final few-shot design needed the fallback only 4 times, and one output in total was Invalid. Every output of the QLoRA model on validation, test and Experiment 2 (6,200 in total) was a bare label.
 
 ## 4.3 Experiment 2: 600 AI-labeled reviews
 
@@ -184,9 +184,9 @@ The ranking depends on the label source (Table 8). Against the AI labels the pro
 | Method | Training time | Seconds per review | Prompt tokens | GPU |
 |---|---:|---:|---:|---|
 | BERT, fine-tuned | 16.9 min | 0.003 | – | L4 |
-| Llama, zero-shot | none | 0.119 | 266 | L4 |
-| Llama, zero-shot + definitions | none | 0.142 | – | L4 |
-| Llama, few-shot k = 5 + definitions | none | 1.131 | 2,874 | L4 |
+| Llama, zero-shot | none | 0.117 | 266 | L4 |
+| Llama, zero-shot + definitions | none | 0.137 | – | L4 |
+| Llama, few-shot k = 5 + definitions | none | 1.119 | 2,874 | L4 |
 | Llama + QLoRA | 114.1 min | 0.056 | 266 | A100 (80 GB) |
 
 : Table 9. Training and inference cost. Timings from different GPUs are not directly comparable.
@@ -197,17 +197,17 @@ For the prompted model, three repeated timing runs agreed within 3%. BERT and QL
 
 **Neutral is the hard class for every method.** Positive is the easiest class for all models (F1 0.853 to 0.920, precision above 0.90). Neutral is the weakest in every row of Table 6, as the literature on mixed reviews predicts [1]. The confusion matrices show where the errors go: almost never between the two extremes (at most 4.1% in any cell) and mostly between Neutral and Negative. This is why macro-F1 matters here. A metric dominated by the easy Positive class would hide the class a seller most needs to separate from Negative.
 
-**What prompting can and cannot do.** Plain zero-shot Llama has very high Negative recall (0.959) but low Negative precision (0.592), because it sends 62% of Neutral reviews to Negative. Any complaint seems to make a review "negative", which is the kind of label bias Zhao et al. [5] describe. One line of definition per label nearly doubles Neutral recall (0.324 to 0.605) and lifts macro-F1 from 0.677 to 0.756 at almost no cost. Adding 15 examples raises Neutral recall to 0.663 and macro-F1 to 0.783, and Negative precision rises to 0.737 because fewer Neutral reviews land there. The examples also fix the output format: the model stops adding explanations and returns bare labels, which matches the finding of Min et al. [6] that demonstrations mainly teach format and label space. More examples did not always help, since k = 7 fell to 0.760 on validation. When the k = 3 examples were redrawn with four other seeds, validation macro-F1 ranged from 0.749 to 0.779, so which examples are drawn matters about as much as how many, as [5] found. Even the final prompt still predicts 29% of Neutral reviews as Negative, which accounts for 489 of its 1,090 test errors.
+**What prompting can and cannot do.** Plain zero-shot Llama has very high Negative recall (0.959) but low Negative precision (0.592), because it sends 62% of Neutral reviews to Negative. Any complaint seems to make a review "negative", which is the kind of label bias Zhao et al. [5] describe. One line of definition per label nearly doubles Neutral recall (0.322 to 0.605) and lifts macro-F1 from 0.676 to 0.756 at almost no cost. Adding 15 examples raises Neutral recall to 0.663 and macro-F1 to 0.783, and Negative precision rises to 0.737 because fewer Neutral reviews land there. The examples also fix the output format: the model stops adding explanations and returns bare labels, which matches the finding of Min et al. [6] that demonstrations mainly teach format and label space. More examples did not always help, since k = 7 fell to 0.760 on validation. When the k = 3 examples were redrawn with four other seeds, validation macro-F1 ranged from 0.749 to 0.779, so which examples are drawn matters about as much as how many, as [5] found. Even the final prompt still predicts 29% of Neutral reviews as Negative, which accounts for 489 of its 1,090 test errors.
 
 **What full fine-tuning of a small model does.** BERT reaches the same macro-F1 as the best prompt, but it gets there differently. Its Neutral recall (0.711) is higher than its Neutral precision (0.674), and its Neutral–Negative errors are nearly symmetric: 20.7% of Neutral reviews are called Negative and 21.4% of Negative reviews are called Neutral. The prompted model errs mostly in one direction. BERT is slightly better on Neutral (F1 0.692 against 0.675) and the prompted model is better on Negative and Positive. The validation history shows diminishing returns: most of the gain is reached by epoch 2, and epoch 3 adds 0.004 macro-F1 while validation loss rises. This suggests that the model is becoming over-confident and that longer training would not help.
 
-**What QLoRA adds.** Fine-tuning Llama improves every class over both other methods. The largest gain is on Neutral: F1 rises from 0.675 (final prompt) to 0.768 and recall from 0.663 to 0.800. Negative recall drops slightly (0.846 to 0.814), but Negative precision rises from 0.737 to 0.838, because Neutral reviews predicted Negative fall from 29.3% to 15.2%. In other words, fine-tuning largely removes the Negative bias that prompting could only reduce. Since the QLoRA model uses the zero-shot prompt, the comparison with zero-shot Llama is the cleanest measure of what training contributes: +0.162 macro-F1, and Neutral F1 from 0.430 to 0.768. The model also learned the output format perfectly, with no fallback needed in 6,200 outputs. Neutral remains its weakest class, with one in five Neutral reviews still misclassified.
+**What QLoRA adds.** Fine-tuning Llama improves every class over both other methods. The largest gain is on Neutral: F1 rises from 0.675 (final prompt) to 0.768 and recall from 0.663 to 0.800. Negative recall drops slightly (0.846 to 0.814), but Negative precision rises from 0.737 to 0.838, because Neutral reviews predicted Negative fall from 29.3% to 15.2%. In other words, fine-tuning largely removes the Negative bias that prompting could only reduce. Since the QLoRA model uses the zero-shot prompt, the comparison with zero-shot Llama is the cleanest measure of what training contributes: +0.163 macro-F1, and Neutral F1 from 0.429 to 0.768. The model also learned the output format perfectly, with no fallback needed in 6,200 outputs. Neutral remains its weakest class, with one in five Neutral reviews still misclassified.
 
 **Significance.** QLoRA's lead of 0.055 over both other methods is well outside sampling noise, since both intervals exclude zero by a wide margin. BERT and the best prompt are statistically tied. The practical meaning is that, for this task, an 8-billion-parameter model without training is no better than a 110-million-parameter model with training, and that adapting 0.52% of the large model's weights is enough to beat both.
 
 **Star labels versus AI labels.** The prompted model agrees much more with Claude's labels (0.879) than with the star labels of the same reviews (0.788), and Claude itself agrees with the stars only at macro-F1 0.746. Claude labels 260 of the 600 reviews Negative where the stars give 200, so both LLMs read many 3-star reviews as negative. The two fine-tuned models behave differently. They score about the same against both label sets, and QLoRA scores slightly higher against the stars (0.842) than against Claude (0.838). Against Claude's labels the QLoRA model has Negative precision 0.953 but Negative recall only 0.788: reviews that Claude reads as Negative but that carry three stars, it calls Neutral. BERT shows the same pattern (0.945 and 0.731). The fine-tuned models have learned the star convention they were trained on, including the cases where the rating and the text disagree. Two implications follow. First, part of the Neutral "error" in Experiment 1 is noise in the star labels: a customer can give three stars and still write a clearly unhappy review. Second, the 0.879 is agreement between two language models that share a tendency, not a score against ground truth, so Experiment 2 does not show that the prompted model is the best classifier.
 
-**Cost and recommendations for a seller.** BERT is by far the cheapest method: 17 minutes of training and 0.003 seconds per review, about 380 times faster than the final prompt on the same GPU. The final prompt needs no labeled data and no training, but its prompt is about eleven times longer than zero-shot and it is 9.5 times slower; zero-shot + definitions keeps most of the gain (0.756) at about one-eighth of that cost. QLoRA needs the most training (114 minutes on an A100), but at inference it uses the short zero-shot prompt. For a seller screening many reviews cheaply, fine-tuned BERT is the practical choice. Where labeled data and a large GPU are available, QLoRA gives the best classification quality. Prompting is the option when there is no labeled data at all.
+**Cost and recommendations for a seller.** BERT is by far the cheapest method: 17 minutes of training and 0.003 seconds per review, about 380 times faster than the final prompt on the same GPU. The final prompt needs no labeled data and no training, but its prompt is about eleven times longer than zero-shot and it is 9.6 times slower; zero-shot + definitions keeps most of the gain (0.756) at about one-eighth of that cost. QLoRA needs the most training (114 minutes on an A100), but at inference it uses the short zero-shot prompt. For a seller screening many reviews cheaply, fine-tuned BERT is the practical choice. Where labeled data and a large GPU are available, QLoRA gives the best classification quality. Prompting is the option when there is no labeled data at all.
 
 **Limitations.** Each method was run once with one seed, so run-to-run variation is not measured; the confidence intervals reflect only the sampling of test reviews. The prompt design was chosen on 600 validation reviews with one draw of examples per k. Hyperparameters for BERT and QLoRA were fixed in advance and not tuned. QLoRA was trained and timed on an A100 and the other methods on an L4, so its timings are not directly comparable. The data covers one product category and reviews of 100 to 300 words in English, so short reviews are not represented. Experiment 2 has 600 reviews labeled by one AI model with no human check.
 
@@ -215,7 +215,7 @@ For the prompted model, three repeated timing runs agreed within 3%. BERT and QL
 
 # 6. Conclusion
 
-We compared three ways of classifying the sentiment of product reviews on one shared, balanced dataset. Fine-tuning Llama 3.1 8B with QLoRA, which trains 0.52% of the weights, gave the best test macro-F1 (0.838) and the best score on every class. Fine-tuned BERT and the best prompted design reached the same macro-F1 (0.783): BERT at a far lower inference cost, the prompt with no training at all. Prompting improved from 0.677 to 0.783 when label definitions and five examples per class were added, mostly by recovering Neutral reviews that zero-shot called Negative. Neutral was the hardest class for all three methods and was confused mainly with Negative. On the AI-labeled reviews the prompted model agreed more with the AI labels than with the stars, while the fine-tuned models agreed about equally with both, which indicates that fine-tuned models learn the star convention and that some 3-star reviews are negative in their text.
+We compared three ways of classifying the sentiment of product reviews on one shared, balanced dataset. Fine-tuning Llama 3.1 8B with QLoRA, which trains 0.52% of the weights, gave the best test macro-F1 (0.838) and the best score on every class. Fine-tuned BERT and the best prompted design reached the same macro-F1 (0.783): BERT at a far lower inference cost, the prompt with no training at all. Prompting improved from 0.676 to 0.783 when label definitions and five examples per class were added, mostly by recovering Neutral reviews that zero-shot called Negative. Neutral was the hardest class for all three methods and was confused mainly with Negative. On the AI-labeled reviews the prompted model agreed more with the AI labels than with the stars, while the fine-tuned models agreed about equally with both, which indicates that fine-tuned models learn the star convention and that some 3-star reviews are negative in their text.
 
 # Team contributions
 
